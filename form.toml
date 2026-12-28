@@ -129,6 +129,22 @@ values = [
 ]
 
 [[field]]
+id = "shape-language"
+group = "medium"
+about = "Dominant silhouette and form geometry across subjects and sets. Omit for straight optical photography unless geometry is curated."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["one-shot-craft", "santa-art-bible"]
+values = [
+  { id = "round", about = "soft, curved silhouettes and rounded contours" },
+  { id = "angular", about = "sharp corners, wedges and dynamic triangles" },
+  { id = "blocky", about = "chunky, squared or chamfered geometric masses" },
+  { id = "organic", about = "natural, irregular forms with broken straight lines" },
+]
+
+[[field]]
 id = "texture"
 group = "medium"
 about = "Surface grain, roughness and mark-making across the picture (Schema.org artworkSurface, darktable grain, Spatial Envelope roughness)."
@@ -154,12 +170,12 @@ values = [
 [[field]]
 id = "light-quality"
 group = "light"
-about = "Hardness and edge transition of shadows (FIBO lighting.shadows)."
+about = "Hardness and edge transition of shadows: small direct sources cast crisp graphic edges; large diffused sources wrap softly (FIBO lighting.shadows, one-shot)."
 type = "choice"
 open = true
 identity = true
 check = "model"
-source = ["wiki-three-point", "bria-fibo"]
+source = ["wiki-three-point", "bria-fibo", "one-shot-craft"]
 values = [
   { id = "soft", about = "diffused light with gradual shadow transitions" },
   { id = "hard", about = "direct light with crisp, sharp shadow edges" },
@@ -185,7 +201,7 @@ values = [
 [[field]]
 id = "light-direction"
 group = "light"
-about = "Where the key light strikes the subject from (FIBO lighting.direction)."
+about = "Where the key light and any rim or fill strike the subject from (FIBO lighting.direction). Combine key with backlit for edge separation."
 type = "choices"
 open = true
 identity = false
@@ -243,7 +259,7 @@ type = "choice"
 open = true
 identity = true
 check = "model"
-source = ["wiki-color-scheme", "wiki-duotone", "bria-fibo"]
+source = ["wiki-color-scheme", "wiki-duotone", "bria-fibo", "one-shot-craft", "santa-art-bible"]
 values = [
   { id = "natural", about = "true-to-life colour relationships" },
   { id = "monochromatic", about = "tints, tones and shades of a single hue (such as sepia or cyanotype)" },
@@ -251,6 +267,7 @@ values = [
   { id = "analogous", about = "neighbouring hues for quiet harmony" },
   { id = "complementary", about = "opposing hues such as warm highlights against cool shadows" },
   { id = "limited-palette", about = "strictly restricted set of curated hues" },
+  { id = "accent-highlight", about = "muted or restrained scene with one saturated accent hue reserved for the hero or motif" },
 ]
 
 [[field]]
@@ -358,16 +375,16 @@ type = "choice"
 open = true
 identity = false
 check = "model"
-source = ["studiobinder-shots", "iptc-scene", "bfl-json"]
+source = ["studiobinder-shots", "iptc-scene", "bfl-json", "one-shot-craft", "claude-video-skills"]
 values = [
-  { id = "extreme-wide", about = "vast setting where the subject is small" },
-  { id = "wide", about = "whole subject clearly inside its environment" },
+  { id = "extreme-wide", about = "vast setting where the subject is small (starting point: subject under ~10% of frame height, one-shot)" },
+  { id = "wide", about = "whole subject clearly inside its environment (starting point: full body ~1/3 to 1/2 of frame height, one-shot)" },
   { id = "full", about = "subject from head to toe or end to end" },
   { id = "medium-wide", about = "roughly knees-up or three-quarter object framing" },
   { id = "medium", about = "roughly waist-up or primary subject area" },
   { id = "medium-close", about = "chest-up or tight subject group" },
-  { id = "close-up", about = "tight frame on head, face or one main object" },
-  { id = "extreme-close-up", about = "isolated detail such as hands, eye or texture" },
+  { id = "close-up", about = "tight frame on head, face or one main object (starting point: head ~1/3 to 1/2 of frame height, one-shot)" },
+  { id = "extreme-close-up", about = "isolated detail such as hands, eye or texture (starting point: detail >= 60% of frame width, claude-video-skills)" },
   { id = "macro", about = "magnified miniature or surface study" },
 ]
 
@@ -393,13 +410,13 @@ values = [
 [[field]]
 id = "focal-length"
 group = "framing"
-about = "Equivalent lens focal length controlling field of view and perspective compression (FIBO lens_focal_length, BFL camera.lens, EXIF FocalLengthIn35mmFilm). Omit for flat 2D styles."
+about = "Equivalent lens focal length controlling field of view and perspective compression (FIBO lens_focal_length, BFL camera.lens, EXIF FocalLengthIn35mmFilm). Starting points (one-shot): wide ~14–28 mm close up for energy and depth; normal ~35–50 mm for neutral likeness; long >= 85 mm from afar for compression and isolation. Omit for flat 2D styles."
 type = "number"
 unit = "mm (35mm equivalent)"
 min = 1
 identity = false
 check = "model"
-source = ["exif", "bria-fibo", "bfl-json"]
+source = ["exif", "bria-fibo", "bfl-json", "one-shot-craft"]
 
 [[field]]
 id = "depth-of-field"
@@ -438,7 +455,7 @@ type = "choices"
 open = true
 identity = false
 check = "model"
-source = ["wiki-composition", "bria-fibo", "bfl-json"]
+source = ["wiki-composition", "bria-fibo", "bfl-json", "one-shot-craft"]
 values = [
   { id = "rule-of-thirds", about = "primary subject placed on off-centre third intersections" },
   { id = "centred", about = "subject anchored at the optical centre" },
@@ -448,7 +465,8 @@ values = [
   { id = "frame-within-frame", about = "doorways, windows or foreground shapes enclosing the subject" },
   { id = "diagonal", about = "dynamic diagonal axes driving movement through the frame" },
   { id = "knolling", about = "objects arranged neatly at right angles from above" },
-  { id = "layered-depth", about = "distinct foreground, midground and background planes" },
+  { id = "layered-depth", about = "distinct foreground (often soft and edge-cropped), midground subject and background planes" },
+  { id = "lead-room", about = "open space left ahead of where the subject looks or moves" },
 ]
 
 [[field]]
@@ -762,3 +780,21 @@ id = "aisdk-generate-image"
 title = "AI SDK Core: generateImage"
 url = "https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-image"
 about = "programmatic image generation parameters (prompt, size, aspectRatio)"
+
+[[source]]
+id = "one-shot-craft"
+title = "Imaginative Prompting: one-shot craft guides and checks"
+url = "https://github.com/Imaginative-Prompting/one-shot"
+about = "composition, light-colour, look, sets, camera, people, type, tendencies and exposure/colourblind checks (MIT)"
+
+[[source]]
+id = "claude-video-skills"
+title = "Imaginative Prompting: claude-video-skills"
+url = "https://github.com/Imaginative-Prompting/claude-video-skills"
+about = "shot-design measurable specs and look-and-light PBR/emissive/colour rules (MIT)"
+
+[[source]]
+id = "santa-art-bible"
+title = "Imaginative Prompting: Santa Boss Fights art bible (The Longest Night)"
+url = "https://github.com/Imaginative-Prompting/santa-boss-fights"
+about = "three-colour focus rule, silhouette shape language and pure-white light cores (MIT)"
