@@ -1,0 +1,764 @@
+# What can be decided for image styles. The layout is described in cds/docs/LAYOUT.md.
+contract = 1
+category = "image"
+shape = "fields"
+about = "How a picture looks: essence, medium, rendering, light, colour, framing and optics."
+
+[[group]]
+id = "essence"
+about = "What gives this picture style its character and makes it recognisable at once."
+
+[[group]]
+id = "medium"
+about = "Craft medium, rendering, edge handling, stylisation and physical surface."
+
+[[group]]
+id = "light"
+about = "Shadow quality, tonal key, light direction and illuminant."
+
+[[group]]
+id = "colour"
+about = "Shared look link, colour harmony, standalone palette, temperature, saturation and contrast."
+
+[[group]]
+id = "framing"
+about = "Frame proportion, projection, shot scale, viewpoint, lens, composition, space and text policy."
+
+# --- essence ---
+
+[[field]]
+id = "character"
+group = "essence"
+about = "The few visual adjectives that fit this picture style, strongest first (global perceptual gist; FIBO mood_atmosphere, Ideogram aesthetics, BFL mood)."
+type = "list"
+identity = true
+check = "model"
+source = ["oliva-spatial-envelope", "wiki-style-visual-arts", "bria-fibo", "ideogram-json", "bfl-json"]
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one visual hallmark by which one would recognise this style among a hundred — a habitual edge, light falloff, surface grain or framing device rather than subject matter (VigoZhao CORE fidelity anchor)."
+type = "text"
+identity = true
+check = "person"
+source = ["wiki-connoisseurship", "wiki-morelli", "wiki-caricature", "vigozhao-cookbook"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "What the picture must never look like, show or imitate (VigoZhao source_content_to_avoid / avoid, semantic exclusions and visual taboos). Policy on words or lettering belongs in text-in-image."
+type = "list"
+identity = true
+check = "model"
+source = ["gemini-image-gen", "openai-prompting", "vigozhao-cookbook", "bfl-technical", "ideogram-problems"]
+
+# --- medium ---
+
+[[field]]
+id = "medium"
+group = "medium"
+about = "Kind of picture and craft medium (FIBO style_medium, Ideogram medium, BFL medium, Schema.org artform / artMedium, IPTC digitalSourceType). Open for specific forms such as watercolour or linocut."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["bria-fibo", "ideogram-json", "bfl-building", "schema-visual-artwork", "iptc-digitalsource", "gemini-image-gen"]
+values = [
+  { id = "photograph", about = "camera-like still photograph" },
+  { id = "illustration", about = "drawn or painted editorial illustration" },
+  { id = "painting", about = "painterly work with visible pigment or brushwork" },
+  { id = "drawing", about = "line or tonal work in ink, pencil or charcoal" },
+  { id = "print", about = "woodcut, linocut, etching, screenprint or risograph" },
+  { id = "3d-render", about = "three-dimensional rendered scene or object" },
+  { id = "collage", about = "cut and assembled visual elements" },
+  { id = "mixed-media", about = "deliberate combination of two or more media" },
+]
+
+[[field]]
+id = "shading"
+group = "medium"
+about = "How light, shadow and volume are rendered across forms (linear vs painterly modelling)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["wiki-wolfflin", "wiki-npr", "wiki-cel-shading", "wiki-hatching"]
+values = [
+  { id = "photoreal", about = "continuous physical light, shadow and surface falloff" },
+  { id = "painterly", about = "visible blended brush or pigment modelling" },
+  { id = "cel-shaded", about = "stepped flat shadow bands with hard tone edges" },
+  { id = "flat-fill", about = "unshaded solid colour planes with no modelled volume" },
+  { id = "hatched", about = "parallel or cross-hatched lines encoding tone" },
+  { id = "stippled", about = "dot density encoding light and shadow" },
+  { id = "smooth-3d", about = "clean volumetric 3D or clay shading without photoreal micro-detail" },
+]
+
+[[field]]
+id = "linework"
+group = "medium"
+about = "Habitual treatment of edges and contours (linear vs painterly clarity). Omit or use none for photographs and lineless shapes."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["wiki-wolfflin", "wiki-line-art", "wiki-ligne-claire"]
+values = [
+  { id = "none", about = "no drawn outlines; forms are defined by light and tone" },
+  { id = "uniform", about = "even, steady contour lines" },
+  { id = "variable", about = "tapered or calligraphic ink strokes" },
+  { id = "sketchy", about = "loose, broken or overlapping pencil or pen lines" },
+  { id = "bold", about = "heavy graphic contours or keyblock lines" },
+]
+
+[[field]]
+id = "stylisation"
+group = "medium"
+about = "Degree of optical likeness versus selective simplification or exaggeration."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["wiki-npr", "wiki-caricature", "wiki-abstraction"]
+values = [
+  { id = "photorealistic", about = "faithful optical likeness" },
+  { id = "naturalistic", about = "observed realism within a drawn or painted medium" },
+  { id = "stylised", about = "simplified or exaggerated proportions and detail" },
+  { id = "geometric", about = "forms reduced to clean geometric shapes" },
+  { id = "abstract", about = "non-representational colour, shape and texture" },
+]
+
+[[field]]
+id = "texture"
+group = "medium"
+about = "Surface grain, roughness and mark-making across the picture (Schema.org artworkSurface, darktable grain, Spatial Envelope roughness)."
+type = "choices"
+open = true
+identity = true
+check = "model"
+source = ["schema-visual-artwork", "darktable-grain", "oliva-spatial-envelope"]
+values = [
+  { id = "clean", about = "smooth digital finish with no added grain or paper tooth" },
+  { id = "film-grain", about = "analog silver or dye grain" },
+  { id = "paper-tooth", about = "visible rag, cotton or cold-press paper texture" },
+  { id = "canvas-weave", about = "woven fabric ground showing through" },
+  { id = "brushstrokes", about = "tactile paint ridges and bristle marks" },
+  { id = "halftone", about = "screened dot or print-plate pattern" },
+  { id = "matte", about = "flat, non-reflective surface finish" },
+  { id = "glossy", about = "slick, specular surface finish" },
+  { id = "patina", about = "aged, weathered or worn surface character" },
+]
+
+# --- light ---
+
+[[field]]
+id = "light-quality"
+group = "light"
+about = "Hardness and edge transition of shadows (FIBO lighting.shadows)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["wiki-three-point", "bria-fibo"]
+values = [
+  { id = "soft", about = "diffused light with gradual shadow transitions" },
+  { id = "hard", about = "direct light with crisp, sharp shadow edges" },
+  { id = "flat", about = "even, shadowless illumination across the plane" },
+  { id = "mixed", about = "soft ambient fill paired with a harder directional accent" },
+]
+
+[[field]]
+id = "light-key"
+group = "light"
+about = "Overall tonal weight of the illumination (bright vs dark balance)."
+type = "choice"
+open = false
+identity = false
+check = "code"
+source = ["wiki-high-key", "wiki-low-key"]
+values = [
+  { id = "high-key", about = "predominantly bright tones with light, open shadows" },
+  { id = "mid-key", about = "balanced midtones across highlights and shadows" },
+  { id = "low-key", about = "predominantly dark tones with deep shadows and selective light" },
+]
+
+[[field]]
+id = "light-direction"
+group = "light"
+about = "Where the key light strikes the subject from (FIBO lighting.direction)."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["wiki-three-point", "bria-fibo"]
+values = [
+  { id = "front", about = "aligned near the camera axis, minimising shadow depth" },
+  { id = "side", about = "raking across from left or right, revealing texture and volume" },
+  { id = "three-quarter", about = "angled roughly 45 degrees off-axis (classic key position)" },
+  { id = "backlit", about = "from behind the subject, creating rim light or silhouette" },
+  { id = "top", about = "overhead light casting shadows downward" },
+  { id = "underlit", about = "from below the subject" },
+  { id = "ambient", about = "omnidirectional wrap-around light" },
+]
+
+[[field]]
+id = "light-source"
+group = "light"
+about = "Physical character of the illuminant (FIBO lighting.conditions, EXIF LightSource). Supports mixed illuminants; omit for flat graphic styles."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["exif", "bria-fibo", "bfl-style"]
+values = [
+  { id = "daylight", about = "clear outdoor sun" },
+  { id = "golden-hour", about = "low warm sun near sunrise or sunset" },
+  { id = "blue-hour", about = "cool twilight before sunrise or after sunset" },
+  { id = "overcast", about = "cloud-diffused open sky" },
+  { id = "window", about = "directional natural light through an interior opening" },
+  { id = "studio", about = "controlled indoor lamps, softboxes or strobes" },
+  { id = "flash", about = "direct on-camera flash or speedlight" },
+  { id = "tungsten", about = "warm incandescent practical lamps" },
+  { id = "fluorescent", about = "cool linear indoor tube light" },
+  { id = "neon", about = "saturated coloured signage or LED tubes" },
+]
+
+# --- colour ---
+
+[[field]]
+id = "look"
+group = "colour"
+about = "Optional reference to a shared look (cdsl) whose palette tokens the picture harmonises with."
+type = "ref"
+category = "look"
+identity = true
+check = "model"
+source = ["design-tokens", "w3c-css-color"]
+
+[[field]]
+id = "colour-harmony"
+group = "colour"
+about = "How hues are organised across chromatic pictures (FIBO color_scheme). For achromatic black-and-white, set saturation = \"none\"."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["wiki-color-scheme", "wiki-duotone", "bria-fibo"]
+values = [
+  { id = "natural", about = "true-to-life colour relationships" },
+  { id = "monochromatic", about = "tints, tones and shades of a single hue (such as sepia or cyanotype)" },
+  { id = "duotone", about = "two contrasting hues carrying shadows and highlights" },
+  { id = "analogous", about = "neighbouring hues for quiet harmony" },
+  { id = "complementary", about = "opposing hues such as warm highlights against cool shadows" },
+  { id = "limited-palette", about = "strictly restricted set of curated hues" },
+]
+
+[[field]]
+id = "palette"
+group = "colour"
+about = "Recurring hues or hex colours for standalone image styles (Ideogram / BFL color_palette, such as a two-ink risograph or solid backdrop), when not inherited from a look."
+type = "list"
+identity = true
+check = "model"
+source = ["wiki-color-scheme", "w3c-css-color", "ideogram-json", "bfl-json"]
+
+[[field]]
+id = "colour-temperature"
+group = "colour"
+about = "Overall colour cast along the warm-to-cool axis. Open for directional casts such as warm-highlights-cool-shadows."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["wiki-color-temperature", "darktable-color"]
+values = [
+  { id = "warm", about = "amber, ochre or golden cast" },
+  { id = "neutral", about = "balanced neutral whites and greys" },
+  { id = "cool", about = "blue, slate or cyan cast" },
+]
+
+[[field]]
+id = "saturation"
+group = "colour"
+about = "Intensity of chroma across the image, including achromatic black-and-white (none)."
+type = "choice"
+open = false
+identity = false
+check = "code"
+source = ["exif", "darktable-color", "wiki-color-grading"]
+values = [
+  { id = "none", about = "zero chroma (achromatic black, white and grey)" },
+  { id = "low", about = "muted, restrained colours" },
+  { id = "normal", about = "natural colour intensity" },
+  { id = "high", about = "vivid, punchy colour intensity" },
+]
+
+[[field]]
+id = "contrast"
+group = "colour"
+about = "Tonal separation between shadows and highlights (EXIF Contrast / color grading)."
+type = "choice"
+open = false
+identity = false
+check = "code"
+source = ["exif", "wiki-color-grading"]
+values = [
+  { id = "low", about = "flat or matte curve with lifted blacks and soft highlights" },
+  { id = "normal", about = "natural tonal curve" },
+  { id = "high", about = "steep curve with deep blacks and crisp bright highlights" },
+]
+
+# --- framing ---
+
+[[field]]
+id = "aspect"
+group = "framing"
+about = "Width-to-height ratio of the frame (BFL / Gemini aspect_ratio, AI SDK aspectRatio; colon notation, e.g. 16:9). Pixel dimensions belong to outlets and media."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["bfl-technical", "gemini-image-gen", "aisdk-generate-image"]
+values = [
+  { id = "1:1", about = "square" },
+  { id = "4:3", about = "classic screen and medium-format landscape" },
+  { id = "3:2", about = "35mm photographic landscape" },
+  { id = "5:4", about = "large-format view camera landscape" },
+  { id = "16:9", about = "widescreen landscape" },
+  { id = "21:9", about = "cinematic ultrawide" },
+  { id = "4:5", about = "vertical portrait and editorial card" },
+  { id = "3:4", about = "classic vertical portrait and poster" },
+  { id = "2:3", about = "35mm photographic vertical" },
+  { id = "9:16", about = "tall vertical mobile frame" },
+]
+
+[[field]]
+id = "projection"
+group = "framing"
+about = "Spatial geometry and perspective system of the picture."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["wiki-3d-projection"]
+values = [
+  { id = "perspective", about = "linear vanishing-point perspective" },
+  { id = "flat", about = "flattened 2D planes without strict vanishing points" },
+  { id = "isometric", about = "parallel projection at equal axonometric angles" },
+  { id = "orthographic", about = "straight-on parallel projection with no foreshortening" },
+  { id = "oblique", about = "parallel projection with a front face and angled depth lines" },
+  { id = "fisheye", about = "strong curvilinear wide-angle barrel distortion" },
+]
+
+[[field]]
+id = "shot-size"
+group = "framing"
+about = "How much of the subject and setting fills the frame (BFL camera.distance, StudioBinder shot sizes, IPTC Scene)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["studiobinder-shots", "iptc-scene", "bfl-json"]
+values = [
+  { id = "extreme-wide", about = "vast setting where the subject is small" },
+  { id = "wide", about = "whole subject clearly inside its environment" },
+  { id = "full", about = "subject from head to toe or end to end" },
+  { id = "medium-wide", about = "roughly knees-up or three-quarter object framing" },
+  { id = "medium", about = "roughly waist-up or primary subject area" },
+  { id = "medium-close", about = "chest-up or tight subject group" },
+  { id = "close-up", about = "tight frame on head, face or one main object" },
+  { id = "extreme-close-up", about = "isolated detail such as hands, eye or texture" },
+  { id = "macro", about = "magnified miniature or surface study" },
+]
+
+[[field]]
+id = "camera-angle"
+group = "framing"
+about = "Viewpoint height and optional roll relative to the subject (FIBO photographic_characteristics.camera_angle, BFL camera.angle, StudioBinder camera angles, IPTC Scene). Combine one height with dutch-tilt when canted."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["studiobinder-angles", "iptc-scene", "bria-fibo", "bfl-json"]
+values = [
+  { id = "eye-level", about = "neutral horizontal line at the subject's height" },
+  { id = "low-angle", about = "looking upward at the subject" },
+  { id = "high-angle", about = "looking downward onto the subject" },
+  { id = "overhead", about = "straight down, perpendicular to the ground (bird's-eye or flat-lay)" },
+  { id = "worm-eye", about = "from ground level looking sharply up" },
+  { id = "dutch-tilt", about = "deliberately canted horizon line" },
+  { id = "aerial", about = "elevated distant view from high above" },
+]
+
+[[field]]
+id = "focal-length"
+group = "framing"
+about = "Equivalent lens focal length controlling field of view and perspective compression (FIBO lens_focal_length, BFL camera.lens, EXIF FocalLengthIn35mmFilm). Omit for flat 2D styles."
+type = "number"
+unit = "mm (35mm equivalent)"
+min = 1
+identity = false
+check = "model"
+source = ["exif", "bria-fibo", "bfl-json"]
+
+[[field]]
+id = "depth-of-field"
+group = "framing"
+about = "Distance range in sharp focus from foreground to background (FIBO / BFL depth_of_field). Open for special focus planes such as selective-tilt."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["wiki-dof", "bria-fibo", "bfl-json"]
+values = [
+  { id = "shallow", about = "focal plane in focus against a softly blurred background" },
+  { id = "moderate", about = "focal plane in focus with readable but softened surroundings" },
+  { id = "deep", about = "foreground, focal plane and background all in focus" },
+]
+
+[[field]]
+id = "focus"
+group = "framing"
+about = "Optical sharpness of the focal plane itself (FIBO focus, EXIF Sharpness, BFL soft focus vs clean sharp)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["exif", "bria-fibo", "bfl-style"]
+values = [
+  { id = "crisp", about = "tack-sharp edges across the focal plane" },
+  { id = "soft-focus", about = "gentle optical diffusion or vintage lens softness" },
+]
+
+[[field]]
+id = "composition"
+group = "framing"
+about = "Structural arrangement of elements in the frame (FIBO aesthetics.composition, BFL composition)."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["wiki-composition", "bria-fibo", "bfl-json"]
+values = [
+  { id = "rule-of-thirds", about = "primary subject placed on off-centre third intersections" },
+  { id = "centred", about = "subject anchored at the optical centre" },
+  { id = "symmetrical", about = "mirrored balance across vertical or horizontal axes" },
+  { id = "asymmetrical", about = "deliberate off-balance tension countered by empty space" },
+  { id = "leading-lines", about = "architectural or natural lines guiding the eye to the subject" },
+  { id = "frame-within-frame", about = "doorways, windows or foreground shapes enclosing the subject" },
+  { id = "diagonal", about = "dynamic diagonal axes driving movement through the frame" },
+  { id = "knolling", about = "objects arranged neatly at right angles from above" },
+  { id = "layered-depth", about = "distinct foreground, midground and background planes" },
+]
+
+[[field]]
+id = "negative-space"
+group = "framing"
+about = "Amount of quiet breathing room left around the subject (Spatial Envelope openness; also supports overlay text or safe cropping)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["oliva-spatial-envelope", "wiki-composition", "gemini-image-gen"]
+values = [
+  { id = "tight", about = "subject fills the frame edge-to-edge with minimal margin" },
+  { id = "balanced", about = "clear margin around the subject without empty expanse" },
+  { id = "generous", about = "large quiet area reserved for air or overlaid copy" },
+]
+
+[[field]]
+id = "background"
+group = "framing"
+about = "Treatment of what lies behind the subject (FIBO background_setting, BFL / OpenAI / Gemini background: place, studio sweep, solid colour or alpha transparency)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["bria-fibo", "bfl-json", "openai-prompting", "gemini-image-gen"]
+values = [
+  { id = "environmental", about = "full place or setting around the subject" },
+  { id = "studio-backdrop", about = "seamless paper, cyclorama or soft studio sweep" },
+  { id = "solid", about = "flat single-colour ground (uses look's ground, or the backdrop colour named in palette or words.md)" },
+  { id = "transparent", about = "alpha-transparent cutout with no background pixels" },
+]
+
+[[field]]
+id = "text-in-image"
+group = "framing"
+about = "Whether words or lettering may appear inside the picture (FIBO text_render, Schema.org embeddedTextCaption; exact layout typography is cdsp/cdsg)."
+type = "choice"
+open = false
+identity = false
+check = "model"
+source = ["bria-fibo", "schema-image-object", "gemini-image-gen"]
+values = [
+  { id = "none", about = "no words, letters or watermarks anywhere in the frame" },
+  { id = "diegetic", about = "only incidental text on real objects in the scene, such as signs or labels" },
+  { id = "integrated", about = "deliberate hand-drawn lettering or cartouches as part of the picture" },
+]
+
+# --- sources ---
+
+[[source]]
+id = "oliva-spatial-envelope"
+title = "Oliva & Torralba: Modeling the Shape of the Scene (Spatial Envelope)"
+url = "https://people.csail.mit.edu/torralba/code/spatialenvelope/"
+about = "rapid holistic scene gist from openness, roughness and spatial structure"
+
+[[source]]
+id = "wiki-style-visual-arts"
+title = "Wikipedia: Style (visual arts)"
+url = "https://en.wikipedia.org/wiki/Style_(visual_arts)"
+about = "style as a distinctive, recognizable manner of making"
+
+[[source]]
+id = "wiki-connoisseurship"
+title = "Wikipedia: Connoisseurship"
+url = "https://en.wikipedia.org/wiki/Connoisseurship"
+about = "identifying an individual maker by specific style and technique traits"
+
+[[source]]
+id = "wiki-morelli"
+title = "Wikipedia: Giovanni Morelli"
+url = "https://en.wikipedia.org/wiki/Giovanni_Morelli"
+about = "attribution through minor habitual details and motifs (such as ears)"
+
+[[source]]
+id = "wiki-caricature"
+title = "Wikipedia: Caricature"
+url = "https://en.wikipedia.org/wiki/Caricature"
+about = "exaggerating distinctive traits while simplifying the rest"
+
+[[source]]
+id = "wiki-wolfflin"
+title = "Wikipedia: Heinrich Wölfflin"
+url = "https://en.wikipedia.org/wiki/Heinrich_W%C3%B6lfflin"
+about = "formal polarities such as linear versus painterly"
+
+[[source]]
+id = "schema-visual-artwork"
+title = "Schema.org VisualArtwork"
+url = "https://schema.org/VisualArtwork"
+about = "artform, artMedium and artworkSurface properties"
+
+[[source]]
+id = "schema-image-object"
+title = "Schema.org ImageObject"
+url = "https://schema.org/ImageObject"
+about = "digital image representation, caption and embeddedTextCaption"
+
+[[source]]
+id = "iptc-scene"
+title = "IPTC Scene NewsCodes"
+url = "https://cv.iptc.org/newscodes/scene/"
+about = "controlled vocabulary for shot framing, viewpoint and scene types"
+
+[[source]]
+id = "iptc-digitalsource"
+title = "IPTC Digital Source Type NewsCodes"
+url = "https://cv.iptc.org/newscodes/digitalsourcetype/"
+about = "controlled vocabulary for photographic capture, digital art and synthetic media"
+
+[[source]]
+id = "exif"
+title = "EXIF Tags (CIPA DC-008 via ExifTool)"
+url = "https://exiftool.org/TagNames/EXIF.html"
+about = "FocalLengthIn35mmFormat, LightSource, Contrast, Saturation and Sharpness"
+
+[[source]]
+id = "w3c-css-color"
+title = "W3C CSS Color Module Level 4"
+url = "https://www.w3.org/TR/css-color-4/"
+about = "standard colour spaces and colour notation"
+
+[[source]]
+id = "design-tokens"
+title = "Design Tokens Format Module 2025.10"
+url = "https://www.designtokens.org/TR/2025.10/format/"
+about = "interchange format for design tokens including color tokens"
+
+[[source]]
+id = "studiobinder-shots"
+title = "StudioBinder: Guide to Camera Shots and Shot Sizes"
+url = "https://www.studiobinder.com/blog/types-of-camera-shots-sizes-in-film/"
+about = "shot size hierarchy from extreme wide to extreme close-up"
+
+[[source]]
+id = "studiobinder-angles"
+title = "StudioBinder: Camera Angles Explained"
+url = "https://www.studiobinder.com/blog/types-of-camera-shot-angles-in-film/"
+about = "viewpoint angles from eye-level to overhead, Dutch tilt and aerial"
+
+[[source]]
+id = "wiki-three-point"
+title = "Wikipedia: Three-point lighting"
+url = "https://en.wikipedia.org/wiki/Three-point_lighting"
+about = "key light, fill light, backlight and lighting angle"
+
+[[source]]
+id = "wiki-high-key"
+title = "Wikipedia: High-key lighting"
+url = "https://en.wikipedia.org/wiki/High-key_lighting"
+about = "low lighting-ratio bright lighting setup with minimal shadows"
+
+[[source]]
+id = "wiki-low-key"
+title = "Wikipedia: Low-key lighting"
+url = "https://en.wikipedia.org/wiki/Low-key_lighting"
+about = "high lighting-ratio dark lighting setup with deep shadows"
+
+[[source]]
+id = "wiki-color-grading"
+title = "Wikipedia: Color grading"
+url = "https://en.wikipedia.org/wiki/Color_grading"
+about = "contrast, saturation, black level and white balance"
+
+[[source]]
+id = "wiki-color-scheme"
+title = "Wikipedia: Color scheme"
+url = "https://en.wikipedia.org/wiki/Color_scheme"
+about = "monochromatic, analogous, complementary and curated palette schemes"
+
+[[source]]
+id = "wiki-duotone"
+title = "Wikipedia: Duotone"
+url = "https://en.wikipedia.org/wiki/Duotone"
+about = "two-colour tonal reproduction"
+
+[[source]]
+id = "wiki-color-temperature"
+title = "Wikipedia: Color temperature"
+url = "https://en.wikipedia.org/wiki/Color_temperature"
+about = "warm versus cool light and chromaticity appearance"
+
+[[source]]
+id = "wiki-3d-projection"
+title = "Wikipedia: 3D projection"
+url = "https://en.wikipedia.org/wiki/3D_projection"
+about = "perspective, orthographic, isometric and axonometric projections"
+
+[[source]]
+id = "wiki-line-art"
+title = "Wikipedia: Line art"
+url = "https://en.wikipedia.org/wiki/Line_art"
+about = "contour outlines and line shading"
+
+[[source]]
+id = "wiki-ligne-claire"
+title = "Wikipedia: Ligne claire"
+url = "https://en.wikipedia.org/wiki/Ligne_claire"
+about = "clear outline drawing with varied or even line weight and unhatched colour"
+
+[[source]]
+id = "wiki-npr"
+title = "Wikipedia: Non-photorealistic rendering"
+url = "https://en.wikipedia.org/wiki/Non-photorealistic_rendering"
+about = "photorealistic vs expressive, cel-shaded, painted and drawn rendering styles"
+
+[[source]]
+id = "wiki-cel-shading"
+title = "Wikipedia: Cel shading"
+url = "https://en.wikipedia.org/wiki/Cel_shading"
+about = "flat stepped colour shading"
+
+[[source]]
+id = "wiki-hatching"
+title = "Wikipedia: Hatching"
+url = "https://en.wikipedia.org/wiki/Hatching"
+about = "parallel and cross-hatched line shading"
+
+[[source]]
+id = "wiki-abstraction"
+title = "Wikipedia: Abstraction"
+url = "https://en.wikipedia.org/wiki/Abstraction"
+about = "geometric simplification and non-representational abstraction"
+
+[[source]]
+id = "wiki-dof"
+title = "Wikipedia: Depth of field"
+url = "https://en.wikipedia.org/wiki/Depth_of_field"
+about = "sharp focus range from shallow bokeh to deep focus"
+
+[[source]]
+id = "wiki-composition"
+title = "Wikipedia: Composition (visual arts)"
+url = "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+about = "spatial arrangement, framing and negative space"
+
+[[source]]
+id = "darktable-color"
+title = "darktable User Manual: color balance rgb"
+url = "https://docs.darktable.org/usermanual/stable/en/module-reference/processing-modules/color-balance-rgb/"
+about = "chroma, saturation, brilliance, shadow/highlight grading and colour atmosphere"
+
+[[source]]
+id = "darktable-grain"
+title = "darktable User Manual: grain"
+url = "https://docs.darktable.org/usermanual/stable/en/module-reference/processing-modules/grain/"
+about = "analog film grain simulation controls"
+
+[[source]]
+id = "bria-fibo"
+title = "BRIA FIBO / VGL Structured Caption Schema (arXiv:2511.06876)"
+url = "https://github.com/Bria-AI/FIBO/blob/main/default_json_caption.json"
+about = "default_json_caption.json schema: style_medium, lighting, aesthetics, photographic_characteristics, background_setting, text_render (CC-BY-NC-4.0)"
+
+[[source]]
+id = "ideogram-json"
+title = "Ideogram Docs: JSON Prompting"
+url = "https://docs.ideogram.ai/prompting/json-prompting.md"
+about = "style_description schema: medium, aesthetics, lighting, photo/art_style and color_palette"
+
+[[source]]
+id = "ideogram-problems"
+title = "Ideogram Docs: Fix Common Problems"
+url = "https://docs.ideogram.ai/prompting/fix-common-problems.md"
+about = "positive phrasing instead of negative no/not instructions"
+
+[[source]]
+id = "bfl-building"
+title = "Black Forest Labs Docs: Building a Good Prompt"
+url = "https://docs.bfl.ml/guides/prompting_unified_building.md"
+about = "structured prompt order (medium, subject, setting, light, framing) and omitting empty praise"
+
+[[source]]
+id = "bfl-style"
+title = "Black Forest Labs Docs: Style, Aesthetics & Text"
+url = "https://docs.bfl.ml/guides/prompting_unified_style.md"
+about = "medium, surface texture, camera/lens cues, soft focus and lighting descriptors"
+
+[[source]]
+id = "bfl-json"
+title = "Black Forest Labs Docs: JSON Structured Prompting"
+url = "https://docs.bfl.ml/guides/usecases_t2i_json_prompting.md"
+about = "JSON prompt schema: style, color_palette, lighting, mood, background, composition and camera"
+
+[[source]]
+id = "bfl-technical"
+title = "Black Forest Labs Docs: Technical Parameters"
+url = "https://docs.bfl.ml/guides/prompting_unified_technical.md"
+about = "aspect_ratio table and replacing negative phrasing with positive descriptions"
+
+[[source]]
+id = "openai-prompting"
+title = "OpenAI API Docs: Image prompting"
+url = "https://developers.openai.com/api/docs/guides/image-prompting.md"
+about = "materials, lighting, composition, transparent background and explicit constraints"
+
+[[source]]
+id = "vigozhao-cookbook"
+title = "VigoZhao: AI Visual Prompt Cookbook (style.json)"
+url = "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook"
+about = "reusable style.json template with CORE fidelity anchors and source_content_to_avoid (CC-BY-4.0 for style.json, MIT for code/docs)"
+
+[[source]]
+id = "gemini-image-gen"
+title = "Google AI Studio: Nano Banana image generation"
+url = "https://aistudio.google.com/docs/image-generation"
+about = "prompt structure, negative exclusions, aspect_ratio, transparent background and text in images"
+
+[[source]]
+id = "aisdk-generate-image"
+title = "AI SDK Core: generateImage"
+url = "https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-image"
+about = "programmatic image generation parameters (prompt, size, aspectRatio)"
