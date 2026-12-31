@@ -4,7 +4,7 @@
 
 `cdsi` describes how still pictures look: essence, medium, rendering, shape, texture, light, colour, framing and optics.
 
-Outside `cdsi`: exact graphics (`cdsg`); actor faces (`cdsf`); visual tokens (`cdsl`, via `look`); brand marks (`cdsb`); motion (`cdsm`); making/delivery (generators: models, seeds, formats, pixel sizes); one-off subjects (`the order`).
+Outside `cdsi`: exact graphics (`cdsg`); actor faces (`cdsf`); visual tokens (`cdsl`, via `look`); brand marks (`cdsb`); motion (`cdsm`); making/delivery (`cgs`: models, seeds, formats, pixel sizes); one-off subjects (`the order`).
 
 ## 2. Where to start: `essence` and the next five
 
@@ -117,4 +117,4 @@ note = "Copy fine shadow grain, soft window falloff and muted greens; ignore squ
 - **Standards:** Schema.org `VisualArtwork` / `ImageObject`, IPTC Scene & Digital Source Type, EXIF CIPA DC-008, Design Tokens 2025.10, W3C CSS Color 4.
 - **Craft & perception:** Oliva & Torralba, Morelli, Wölfflin, Caricature, StudioBinder, darktable; MIT code/skills from Imaginative Prompting (`https://github.com/Imaginative-Prompting/one-shot`, `https://github.com/Imaginative-Prompting/claude-video-skills`, `https://github.com/Imaginative-Prompting/santa-boss-fights`); CC BY 4.0 notes credited to Imaginative Prompting (`https://github.com/Imaginative-Prompting/most-satisfying-animation`) and `"De Kat windmill by Imaginative Prompting, CC BY 4.0"` (`https://github.com/Imaginative-Prompting/de-kat-windmill`).
 
-**Where it departs:** keeps subjects/boxes in `the order`; splits `art_style` into `shading`, `linework`, `stylisation`, `shape-language` and `texture`; uses family names (`aspect`, `palette`, `look`); keeps model syntax (`--ar`, `--no`), exposure mechanics, seeds and samplers in generators/model profiles.
+**Where it departs:** keeps subjects/boxes in `the order`; splits `art_style` into `shading`, `linework`, `stylisation`, `shape-language` and `texture`; uses family names (`aspect`, `palette`, `look`); keeps model syntax (`--ar`, `--no`), exposure mechanics, seeds and samplers in `cgs`/`cai`.
